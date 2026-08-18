@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AttendQR — Lecturer</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="dot"></span> AttendQR</div>
+  <button id="logout-btn">Log out</button>
+</div>
+
+<div class="wrap">
+
+  <div class="stats-row">
+    <div class="stat"><div class="num" id="stat-today">–</div><div class="lbl">Checked In Today</div></div>
+    <div class="stat"><div class="num" id="stat-courses">–</div><div class="lbl">Your Courses</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Start a Session</h2>
+    <p class="hint">Pick a course and how often the code should refresh, then project the QR code for the class to scan.</p>
+
+    <div class="scan-actions">
+      <select id="course-select"><option value="">Loading courses...</option></select>
+      <button id="add-course-btn" type="button">+ New Course</button>
+      <select id="interval-select">
+        <option value="5">New QR every 5s</option>
+        <option value="10" selected>New QR every 10s</option>
+        <option value="15">New QR every 15s</option>
+      </select>
+      <button id="start-session-btn" type="button">Generate QR</button>
+      <button id="end-session-btn" type="button" class="stop" style="display:none;">End Session</button>
+    </div>
+
+    <div id="session-display" style="display:none; text-align:center; padding: 10px 0;">
+      <div id="session-qr-canvas" style="display:inline-block;"></div>
+      <p style="margin:12px 0 0; font-weight:700;" id="session-timer">--</p>
+      <p class="hint" style="margin:4px 0 0;">Project this screen — the code refreshes automatically. Students just scan whichever one is currently showing.</p>
+    </div>
+
+    <h2 style="margin-top:26px; font-size:1rem;">Live Check-ins</h2>
+    <div id="live-checkins-wrap">
+      <div class="empty">Start a session to see check-ins appear here in real time.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Attendance Report</h2>
+    <p class="hint">All sessions logged for the selected course. Filter by date or student name below.</p>
+    <div class="scan-actions">
+      <input type="date" id="filter-date-from" title="From date">
+      <input type="date" id="filter-date-to" title="To date">
+      <input type="text" id="filter-name" placeholder="Search student name..." style="flex:1; min-width:160px;">
+      <button id="export-csv-btn" type="button">Export CSV</button>
+    </div>
+    <div id="report-table-wrap">
+      <div class="empty">Select a course to see its attendance.</div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/lecturer.js"></script>
+</body>
+</html>

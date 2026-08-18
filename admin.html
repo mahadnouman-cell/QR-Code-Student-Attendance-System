@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AttendQR — Admin</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="dot"></span> AttendQR <span style="opacity:0.6; font-weight:400;">/ Admin</span></div>
+  <button id="logout-btn">Log out</button>
+</div>
+
+<div class="wrap">
+
+  <div class="stats-row">
+    <div class="stat"><div class="num" id="stat-users">–</div><div class="lbl">Total Users</div></div>
+    <div class="stat"><div class="num" id="stat-courses">–</div><div class="lbl">Total Courses</div></div>
+    <div class="stat"><div class="num" id="stat-checkins">–</div><div class="lbl">Total Check-ins</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Manage User Accounts</h2>
+    <p class="hint">Change a user's role directly, or delete an account. Deleting removes their profile so they can no longer sign in or reach any dashboard — it does not erase their existing attendance history.</p>
+    <div id="users-table-wrap"><div class="empty">Loading users...</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Compliance Report — All Courses</h2>
+    <p class="hint">Attendance totals across every lecturer's courses.</p>
+    <div class="scan-actions">
+      <button id="export-csv-btn" type="button">Export CSV</button>
+    </div>
+    <div id="courses-report-wrap"><div class="empty">Loading report...</div></div>
+  </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

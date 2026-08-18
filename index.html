@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AttendQR — Sign In</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="center-screen">
+  <div class="auth-card">
+    <h1 id="form-title">Welcome back</h1>
+    <p class="sub" id="form-sub">Sign in to AttendQR to continue</p>
+
+    <form id="auth-form">
+      <div id="register-fields" style="display:none;">
+        <label for="name">Full name</label>
+        <input type="text" id="name" placeholder="e.g. Mahad Ali">
+
+        <label>I am a</label>
+        <div class="role-toggle">
+          <label id="role-student-label" class="active">
+            <input type="radio" name="role" value="student" checked>
+            <span>Student</span>
+          </label>
+          <label id="role-lecturer-label">
+            <input type="radio" name="role" value="lecturer">
+            <span>Lecturer</span>
+          </label>
+        </div>
+        <p style="font-size:0.78rem;color:#889;margin:6px 0 0;">Admin accounts aren't self-registered — see README for how to promote one.</p>
+
+        <div id="student-id-wrap">
+          <label for="studentId">Student ID</label>
+          <input type="text" id="studentId" placeholder="e.g. 2023-CS-041">
+        </div>
+      </div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@campus.edu" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="At least 6 characters" required>
+
+      <button type="submit" class="primary" id="submit-btn">Sign In</button>
+      <div class="error-msg" id="error-box"></div>
+      <div class="success-msg" id="success-box"></div>
+      <div class="forgot-link" style="display:block;">
+        Forgot your password? <a id="forgot-link">Reset it by email</a>
+      </div>
+    </form>
+
+    <div class="switch-mode">
+      <span id="switch-text">Don't have an account?</span>
+      <a id="switch-link">Create one</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

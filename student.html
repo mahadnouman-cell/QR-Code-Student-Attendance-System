@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AttendQR — Student</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="dot"></span> AttendQR</div>
+  <button id="logout-btn">Log out</button>
+</div>
+
+<div class="wrap">
+
+  <div class="stats-row" id="stats-row">
+    <div class="stat"><div class="num" id="stat-total">–</div><div class="lbl">Classes Attended</div></div>
+  </div>
+
+  <div class="card">
+    <h2 id="scan-heading">Scan Class QR Code</h2>
+    <p class="hint">When your lecturer projects the session QR code, tap Scan and point your camera at it.</p>
+
+    <div class="scan-actions">
+      <button id="start-scan-btn" type="button">Scan QR</button>
+      <button id="stop-scan-btn" type="button" class="stop" style="display:none;">Cancel</button>
+    </div>
+
+    <div id="reader"></div>
+    <div class="scan-feedback" id="scan-feedback"></div>
+  </div>
+
+  <div class="card">
+    <h2>Attendance History</h2>
+    <p class="hint">Every session you've checked into shows up here.</p>
+    <div id="history-table-wrap">
+      <div class="empty">Loading your attendance records...</div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/student.js"></script>
+</body>
+</html>

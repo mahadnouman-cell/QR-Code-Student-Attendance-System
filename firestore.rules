@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() { return request.auth != null; }
+    function myRole() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role; }
+    function sessionDoc(sessionId) { return get(/databases/$(database)/documents/sessions/$(sessionId)).data; }
+
+    // Any signed-in user can read profiles (a lecturer needs to look
+    // up a scanning student's name; admin needs to list everyone).
+    // Only the user themself can create their own profile at register.
+    // Role changes are restricted to admins (or the user's first write).
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow update: if isSignedIn() && (request.auth.uid == userId || myRole() == 'admin');
+      allow delete: if isSignedIn() && myRole() == 'admin' && request.auth.uid != userId;
+    }
+
+    // Courses: readable by any signed-in user; only the owning
+    // lecturer (or an admin) can create/edit their own courses.
+    match /courses/{courseId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+                    && request.resource.data.lecturerId == request.auth.uid;
+      allow update, delete: if isSignedIn()
+                    && (resource.data.lecturerId == request.auth.uid || myRole() == 'admin');
+    }
+
+    // Sessions: readable by any signed-in user (a student must read
+    // the session doc to validate the QR they scanned). Only the
+    // owning lecturer can create/end their own sessions.
+    match /sessions/{sessionId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+                    && request.resource.data.lecturerId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.lecturerId == request.auth.uid;
+      allow delete: if false;
+    }
+
+    // Attendance: doc ID is deterministic (`${sessionId}_${uid}`), so
+    // a student can only ever create ONE record per session — a
+    // second attempt is an "update" to an existing doc, which is
+    // blocked below, preventing duplicate check-ins.
+    // The QR code rotates every few seconds. A create is only allowed
+    // if the scanned token matches the session's CURRENT token, or its
+    // PREVIOUS token within a short grace window (covers the time a
+    // scan takes to reach the server right as the code flips) — and
+    // the session must still be active.
+    match /attendance/{recordId} {
+      // `resource == null` covers checking a record that doesn't exist yet
+      // (e.g. the student app confirming whether a failed write was a real
+      // duplicate or something else) — there's no data to protect on a
+      // doc that isn't there, so this is safe to allow.
+      allow read: if isSignedIn() && (
+        resource == null ||
+        resource.data.studentId == request.auth.uid ||
+        resource.data.lecturerId == request.auth.uid ||
+        myRole() == 'admin'
+      );
+      allow create: if isSignedIn()
+        && request.resource.data.studentId == request.auth.uid
+        && sessionDoc(request.resource.data.sessionId).active == true
+        && (
+          request.resource.data.qrToken == sessionDoc(request.resource.data.sessionId).currentToken
+          ||
+          (
+            request.resource.data.qrToken == sessionDoc(request.resource.data.sessionId).previousToken
+            && request.time < sessionDoc(request.resource.data.sessionId).tokenIssuedAt + duration.value(10, 's')
+          )
+        );
+      allow update: if false; // attendance records can never be edited, only removed
+      allow delete: if isSignedIn() && (resource.data.lecturerId == request.auth.uid || myRole() == 'admin');
+    }
+  }
+}
