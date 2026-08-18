@@ -30,6 +30,7 @@ auth.onAuthStateChanged(async (user) => {
 document.getElementById('start-scan-btn').addEventListener('click', startScanner);
 document.getElementById('stop-scan-btn').addEventListener('click', stopScanner);
 
+//this function is called when the user clicks the "Start Scan" button. It initializes the QR code scanner and starts scanning for QR codes. If the scanner is already running, it does nothing. It also updates the UI to show the "Stop Scan" button and hide the "Start Scan" button.
 function startScanner() {
   if (scanning) return;
   html5QrCode = new Html5Qrcode('reader');
